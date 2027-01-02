@@ -2,14 +2,14 @@
 
 Change one trait and predict which screens follow it. The first run uses the shipped Warehouse and ColdRoom examples; the Harbor walkthrough that follows adds your colour tokens and component, generates an app, and renders and certifies a separate chart. Chart certification does not certify the surrounding application.
 
-Use Node.js 22.0.0 or newer on macOS or Linux and connect your MCP client as [the package README](https://github.com/kneelinghorse/OODS-Foundry/blob/v0.26.1/packages/foundry/README.md) describes; the Claude Code plugin connects it for you. The calls below use the underscore names your client lists. Start with a fresh user-data folder if you already registered any of these example names; creation does not silently overwrite existing work. Keep each walkthrough in one server session because schema references expire.
+Use Node.js 22.0.0 or newer on macOS or Linux and connect your MCP client as [the package README](https://github.com/kneelinghorse/OODS-Foundry/blob/v0.26.2/packages/foundry/README.md) describes; the Claude Code plugin connects it for you. The calls below use the underscore names your client lists. Start with a fresh user-data folder if you already registered any of these example names; creation does not silently overwrite existing work. Keep each walkthrough in one server session because schema references expire.
 
 ## Get the editable inputs
 
 In your project, install this version of OODS Foundry and copy its examples outside the installed runtime:
 
 ```sh
-npm install @oods/foundry@0.26.1
+npm install @oods/foundry@0.26.2
 cp -R node_modules/@oods/foundry/quickstart ./harbor-design-system
 ```
 
@@ -249,7 +249,7 @@ Validate and register the object after its trait exists:
 {"action":"register","yaml":"<Warehouse.object.yaml>"}
 ```
 
-Read the returned context checks. A missing trait or invalid definition is reported with its cause and registration is refused. [OBJECTS-AND-TRAITS.md](https://github.com/kneelinghorse/OODS-Foundry/blob/v0.26.1/packages/foundry/OBJECTS-AND-TRAITS.md) documents field types, money semantics, number formats, form controls and name-collision rules.
+Read the returned context checks. A missing trait or invalid definition is reported with its cause and registration is refused. [OBJECTS-AND-TRAITS.md](https://github.com/kneelinghorse/OODS-Foundry/blob/v0.26.2/packages/foundry/OBJECTS-AND-TRAITS.md) documents field types, money semantics, number formats, form controls and name-collision rules.
 
 ### Substitute your component
 
@@ -311,7 +311,10 @@ Call `design_preview` for the saved composition:
 
 Open the returned React or Vue `appUrl`. Inspect the Warehouse name, stock status and team Button. The app is served locally by default. Inline presentation depends on the MCP host; the browser link is the portable route. An absent contract browser leaves browser obligations not checked, with reasons.
 
-Call `code_generate` to receive a complete single-screen app rather than only a component:
+Call `code_generate` to receive a complete single-screen app rather than only a component. For an app you already have,
+leave `output` unset: the result is then the screen alone, `src/GeneratedUI`, with your brand's
+`src/oods-brand-<id>.css` and a chart's drawings where the screen has them, to place in your own shell and routes. It
+takes its data as props and the screen's handlers in `actions`; the file's props type lists both.
 
 ```json
 {"schemaRef":"<schemaRef>","framework":"react","profile":"build","options":{"output":"application","brand":"Harbor","theme":"light","payloadMode":"file"}}

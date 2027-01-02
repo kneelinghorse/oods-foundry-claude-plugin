@@ -44,6 +44,14 @@ again and a chart-only request needs only health, rendering and certification.
     `options: {output: "application", brand, theme, payloadMode: "file"}`.
 15. `code_generate`, `framework: "vue", profile: "build"` — use the same options when Vue is requested or compared.
 
+`output: "application"` wraps the screen in a runnable app of its own, with sample props and handlers that only post a
+notice. For an app the team already has, leave `output` unset: the result is then the screen alone, `src/GeneratedUI`,
+with a team brand's `src/oods-brand-<id>.css`, which it imports, a chart's drawings under `src/charts/`, and the packages
+to install. The component takes its data as props: a detail or form the object's fields in camelCase, a list its records
+as `rows` with the `uiState` to show (`loading`, `error`, `empty` or `success`). Its handlers go in `actions`; a form's
+`handleSubmit` is called with no values, so read the props type in the file before wiring it. Place the component in the
+team's own shell and routes. A workflow is always an application.
+
 Pass `options.payloadMode: "inline"` to request inline output explicitly. With the mode unset, the MCP
 server moves results above 100,000 encoded characters to files.
 
